@@ -5,6 +5,15 @@
 
 name: Review ingest
 
+
+# Restricted default token permissions: reading PR review data from a
+# PRIVATE repo requires an explicit grant, else the reusable ingest
+# workflow's gh api call fails with "Resource not accessible by
+# integration". Public repos work without this, but declare it
+# uniformly for defense in depth.
+permissions:
+  contents: read
+  pull-requests: read
 on:
   pull_request:
     types: [closed]
